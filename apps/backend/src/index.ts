@@ -27,7 +27,11 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/proxy", proxyRouter);
 
-app.listen(PORT, () => {
-  console.log(`Backend proxy server running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Backend proxy server running at http://localhost:${PORT}`);
+  });
+}
+
+export default app;
 

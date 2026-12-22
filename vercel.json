@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "apps/backend",
+      "framework": "express",
+      "buildCommand": "pnpm --filter @fetch-data/shared build && pnpm --filter @fetch-data/backend build"
+    },
+    "frontend": {
+      "root": "apps/frontend",
+      "framework": "vite",
+      "buildCommand": "pnpm --filter @fetch-data/shared build && pnpm --filter @fetch-data/frontend build"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}
+
