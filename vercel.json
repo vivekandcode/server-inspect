@@ -4,7 +4,9 @@
     "backend": {
       "root": "apps/backend",
       "framework": "express",
-      "buildCommand": "pnpm --filter @fetch-data/shared build && pnpm --filter @fetch-data/backend build"
+      "entrypoint": "src/index.ts",
+      "outputDirectory": ".",
+      "buildCommand": "pnpm --filter @fetch-data/shared build"
     },
     "frontend": {
       "root": "apps/frontend",
